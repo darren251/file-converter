@@ -30,8 +30,15 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
 
 然後用瀏覽器開 http://localhost:8123/
 
-## 放上網（之後再決定）
+## 網址
 
-手機要「加到主畫面」和出現在「分享」選單，網址必須是 https。把這個資料夾的所有檔案放到任何靜態網站空間即可，例如 GitHub Pages、Cloudflare Pages、Netlify。
+**https://darren251.github.io/file-converter/**
 
-更新程式後，記得把 `sw.js` 裡的 `VERSION` 改一個新值（例如 `v2`），手機才會抓到新版。
+放在 GitHub Pages（專案：https://github.com/darren251/file-converter）。
+
+## 更新流程
+
+1. 修改這個資料夾裡的檔案，並在電腦上測試
+2. 把 `sw.js` 裡的 `VERSION` 改一個新值（例如 `v4` → `v5`），手機才會抓到新版
+3. `git commit` 後 `git push`，GitHub Pages 約 1–2 分鐘後更新
+4. 手機下次打開 App 時就會換成新版（不用重新安裝）
