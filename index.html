@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>轉檔小幫手</title>
+  <meta name="description" content="錄音 m4a 轉 MP3、HEIC / WEBP 圖片轉 JPG / PNG，全部在手機上完成，不上傳。">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon.svg" alt="" class="logo">
+    <div>
+      <h1>轉檔小幫手</h1>
+      <p class="sub">錄音轉 MP3・圖片轉 JPG / PNG・檔案不會上傳</p>
+    </div>
+  </header>
+
+  <main>
+    <label class="picker" id="picker">
+      <input type="file" id="fileInput" multiple
+             accept="audio/*,video/*,image/*,.m4a,.aac,.mp4,.m4v,.mov,.mkv,.webm,.3gp,.amr,.wav,.ogg,.opus,.flac,.heic,.heif,.webp,.avif">
+      <span class="picker-icon" aria-hidden="true">＋</span>
+      <span class="picker-title">選擇檔案</span>
+      <span class="picker-hint">錄音檔、錄影檔（轉成 MP3）或圖片（HEIC、WEBP 等），可一次選多個</span>
+    </label>
+
+    <section id="listWrap" class="list-wrap" hidden>
+      <div class="list-head">
+        <h2>檔案清單</h2>
+        <button type="button" class="link" id="clearBtn">清除全部</button>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section class="settings" aria-label="轉檔設定">
+      <fieldset>
+        <legend>🎙 錄音 / 錄影轉 MP3 品質</legend>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="aq" value="voice" checked><span><b>語音小檔</b><small>單聲道 64kbps・約 30MB / 小時</small></span></label>
+          <label><input type="radio" name="aq" value="std"><span><b>標準</b><small>立體聲 128kbps・約 58MB / 小時</small></span></label>
+          <label><input type="radio" name="aq" value="high"><span><b>高品質</b><small>立體聲 192kbps・約 86MB / 小時</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>🖼 圖片輸出格式</legend>
+        <div class="seg seg-2" role="radiogroup">
+          <label><input type="radio" name="if" value="jpg" checked><span><b>JPG</b><small>檔案小、最通用</small></span></label>
+          <label><input type="radio" name="if" value="png"><span><b>PNG</b><small>不失真、保留透明</small></span></label>
+        </div>
+        <div class="sub-legend">照片尺寸</div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="is" value="2048" checked><span><b>適合 AI</b><small>長邊 2048 像素・約 1–2MB</small></span></label>
+          <label><input type="radio" name="is" value="4096"><span><b>大</b><small>長邊 4096 像素</small></span></label>
+          <label><input type="radio" name="is" value="0"><span><b>原始大小</b><small>不縮小・檔案最大</small></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <details class="help">
+      <summary>使用說明</summary>
+      <ul>
+        <li>從「錄音機」或「相簿」按<b>分享</b>，選「轉檔小幫手」，就能直接帶入檔案（需要先把 App 加到主畫面）。</li>
+        <li>轉好後按<b>分享</b>，可以直接傳給 ChatGPT、Claude、LINE 等 App；按<b>下載</b>則會存到「下載」資料夾。</li>
+        <li>1 小時的錄音在手機上大約要轉 3–10 分鐘，依手機效能而定。</li>
+        <li>線上會議、課程的<b>錄影檔</b>（mp4、mov）也能直接選，會只取出聲音轉成 MP3，方便交給 AI 整理會議記錄。</li>
+        <li>照片選「適合 AI」會縮到長邊 2048 像素，AI 一樣看得清楚，上傳也比較快。</li>
+        <li>所有轉檔都在手機上完成，檔案不會上傳到任何地方。</li>
+      </ul>
+    </details>
+
+    <div class="actions" id="actions" hidden>
+      <p class="note" id="busyNote" hidden>轉檔中請保持畫面開啟，切到別的 App 可能會讓轉檔暫停。</p>
+      <button type="button" class="primary" id="convertBtn">開始轉檔</button>
+      <div class="actions-row">
+        <button type="button" class="secondary" id="shareAllBtn" hidden>全部分享</button>
+        <button type="button" class="secondary" id="downloadAllBtn" hidden>全部下載</button>
+      </div>
+    </div>
+  </main>
+
+  <template id="itemTpl">
+    <li class="item">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="info">
+        <div class="name"></div>
+        <div class="meta"></div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="btns">
+        <button type="button" class="small share" hidden>分享</button>
+        <button type="button" class="small dl" hidden>下載</button>
+        <button type="button" class="small ghost remove" aria-label="移除">✕</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
